@@ -1,362 +1,223 @@
 {
+  "site": {
+    "title": "Asad Ijaz — AI Chatbot & Automation Developer (RAG, Python, Laravel)",
+    "description": "I build AI chatbots that answer from your own products and documents, and Python automations that remove repetitive data work."
+  },
   "profile": {
     "name": "Asad Ijaz",
-    "role": "Data scientist and automation developer, Faisalabad, Pakistan",
-    "tagline": "I build predictive models and the software that puts them to work.",
-    "summary": "Asad Ijaz is a data scientist building machine learning models, LLM agents and RAG systems in Python.",
+    "role": "AI Chatbot & Automation Developer",
+    "current_role": "Data Scientist at Optimum Tech",
+    "location": "Faisalabad, Pakistan",
+    "country": "Pakistan",
     "email": "mirzaasadijaz@gmail.com",
+    "languages": ["English", "Urdu"],
+    "laravel_experience": "2+ years",
+    "summary": "Asad Ijaz builds AI chatbots that answer from a business's own products and documents, and Python automations that remove repetitive data work. He is a Data Scientist at Optimum Tech with 2+ years of professional Laravel development experience.",
     "about": [
-      "I take a problem from raw data to something people can use: cleaning and exploring the data, training the model (churn prediction, recommendation systems), then wrapping it in an app or pipeline.",
-      "Lately that work is agentic. I build LangGraph systems that retrieve, grade their own answers and correct course, a voice assistant that works in Urdu and English with 35 tools, and pipelines that research, write and publish on their own.",
-      "I am a data scientist at Optimum Tech and a computer science student at the University of Agriculture, Faisalabad. I also take freelance work: ML models, RAG chatbots, data pipelines and automation."
+      "I'm Asad Ijaz, an AI Chatbot and Automation Developer based in Pakistan.",
+      "With 2+ years of professional Laravel development experience and hands-on experience in data science and AI, I build practical software that solves real business problems.",
+      "My work focuses on AI assistants powered by business data, intelligent document retrieval, Python workflow automation, and integrating AI into existing applications.",
+      "Most data projects die in a notebook. Mine ship as apps.",
+      "I communicate in English and Urdu and work with businesses worldwide."
     ]
   },
+  "hero": {
+    "eyebrow": "AI chatbots & automation",
+    "headline": "AI assistants that answer your customers from your own data.",
+    "description": "I build AI chatbots and Python automations for small businesses. From customer support and document assistants to workflow automation and Laravel integration, I turn business problems into working software.",
+    "primary_cta": "Book a 20-minute call",
+    "secondary_cta": "Explore My Work",
+    "availability": "Available for freelance projects worldwide."
+  },
   "accounts": {
-    "github": "mirzaasadijaz",
-    "docker": "mirzaasadijaz"
+    "github": "mirzaasadijaz"
   },
   "nav": [
-    {
-      "id": "work",
-      "label": "Work"
-    },
-    {
-      "id": "experience",
-      "label": "Experience"
-    },
-    {
-      "id": "skills",
-      "label": "Skills"
-    },
-    {
-      "id": "contact",
-      "label": "Contact"
-    }
+    {"id": "services", "label": "Services"},
+    {"id": "work", "label": "Work"},
+    {"id": "process", "label": "Process"},
+    {"id": "about", "label": "About"},
+    {"id": "contact", "label": "Contact"}
   ],
   "links": [
+    {"label": "GitHub", "url": "https://github.com/mirzaasadijaz"},
+    {"label": "LinkedIn", "url": "https://www.linkedin.com/in/asad-ijaz-data-scientist/"}
+  ],
+  "problems": {
+    "heading": "Sound familiar?",
+    "description": "I help businesses solve repetitive, time-consuming problems with practical AI and automation.",
+    "items": [
+      {"title": "Repetitive customer questions", "text": "Your team spends time answering the same product, shipping, and policy questions every day."},
+      {"title": "After-hours customer support", "text": "Potential customers need answers even when your team is unavailable."},
+      {"title": "Scattered business knowledge", "text": "Employees waste time searching PDFs, policies, SOPs, and internal documents."},
+      {"title": "Manual data work", "text": "Your team spends hours collecting, copying, cleaning, and processing data manually."}
+    ]
+  },
+  "services_intro": {
+    "heading": "AI & Automation Services",
+    "description": "Practical solutions built around your business, your data, and your existing systems.",
+    "pricing_note": "Prices are starting points, not fixed quotes. The final price depends on scope, and third-party costs such as LLM API usage and hosting are billed separately where they apply."
+  },
+  "services": [
     {
-      "label": "GitHub",
-      "url": "https://github.com/mirzaasadijaz"
+      "id": "support-assistant",
+      "title": "AI Support & Shopping Assistant",
+      "price_from": 600,
+      "description": "AI-powered customer support and shopping assistants that answer questions using your own product catalog, FAQs, and business policies.",
+      "deliverables": ["Custom website chatbot", "Product and policy retrieval", "Source-grounded answers", "Human hand-off", "Website integration", "Deployment and documentation"],
+      "good_for": "online stores and service businesses that answer the same customer questions every day",
+      "cta": "Discuss Your Chatbot",
+      "related": ["aura-assistant"]
     },
     {
-      "label": "LinkedIn",
-      "url": "https://www.linkedin.com/in/asad-ijaz-data-scientist/"
+      "id": "knowledge-assistant",
+      "title": "Internal Knowledge Assistant",
+      "price_from": 900,
+      "description": "Help your team find reliable answers from company documents, SOPs, policies, and knowledge bases.",
+      "deliverables": ["PDF and document processing", "Retrieval-Augmented Generation", "Source citations", "Hybrid search and reranking", "Secure access when required", "Custom knowledge base"],
+      "good_for": "teams that lose time searching PDFs, SOPs, policies and internal documents",
+      "cta": "Discuss Your Knowledge Assistant",
+      "related": ["docanswer"]
     },
     {
-      "label": "Docker Hub",
-      "url": "https://hub.docker.com/u/mirzaasadijaz"
+      "id": "workflow-automation",
+      "title": "Business Workflow Automation",
+      "price_from": 250,
+      "description": "Automate repetitive business tasks, data collection, reporting, and file processing with reliable Python solutions.",
+      "deliverables": ["Data collection", "File processing", "Excel and CSV automation", "Scheduled reporting", "API integrations", "Automated data cleaning"],
+      "good_for": "businesses that collect, copy, clean or report on data by hand",
+      "cta": "Automate Your Workflow",
+      "related": ["prize-bond-manager"]
+    },
+    {
+      "id": "ai-integration",
+      "title": "AI Feature Integration",
+      "price_from": 300,
+      "description": "Add practical AI capabilities to your existing Laravel, WordPress, Flask, or FastAPI application.",
+      "deliverables": ["LLM API integration", "AI-powered backend features", "Document extraction", "Classification and summarization", "REST API development", "Existing system integration"],
+      "good_for": "companies with an existing web application that want AI features without a rewrite",
+      "cta": "Discuss Your Integration",
+      "related": []
     }
   ],
-  "more_limit": 8,
-  "projects": [
+  "project_types": [
+    {"id": "support-assistant", "label": "AI Support & Shopping Assistant"},
+    {"id": "knowledge-assistant", "label": "Internal Knowledge Assistant"},
+    {"id": "workflow-automation", "label": "Workflow Automation"},
+    {"id": "ai-integration", "label": "AI Feature Integration"},
+    {"id": "other", "label": "Other / Not Sure"}
+  ],
+  "budgets": ["Under $500", "$500–$1,500", "$1,500–$5,000", "$5,000+", "Not Sure Yet"],
+  "case_studies": [
     {
-      "title": "Telecom customer churn prediction",
-      "repo": "Telecom-Customer-Retention-Intelligence-System",
-      "summary": "An end-to-end churn pipeline: SQL data normalization, exploratory analysis, model training in Python and an interactive Streamlit app that ranks at-risk customers.",
-      "tags": [
-        "Churn prediction",
-        "SQL",
-        "Streamlit"
-      ],
-      "url": "https://github.com/mirzaasadijaz/Telecom-Customer-Retention-Intelligence-System",
-      "areas": [
-        "ml",
-        "ds",
-        "python"
-      ]
-    },
-    {
-      "title": "Agentic RAG with hybrid search and reranking",
-      "repo": "Agentic-RAG-with-LangGraph-Hybrid-Search-Reranking",
-      "summary": "A LangGraph agent that routes each question, retrieves with dense plus BM25 search, reranks with a cross-encoder, grades what it found and corrects itself when the answer is weak.",
-      "tags": [
-        "LangGraph",
-        "RAG",
-        "Reranking"
-      ],
-      "url": "https://github.com/mirzaasadijaz/Agentic-RAG-with-LangGraph-Hybrid-Search-Reranking",
-      "areas": [
-        "agents",
-        "ai",
-        "chatbot"
-      ]
-    },
-    {
-      "title": "JARVIS voice assistant",
-      "repo": "JARVIS",
-      "summary": "An Urdu and English voice assistant behind a wake word and PIN, driven by a LangGraph agent with 35 tools and RAG over local files.",
-      "tags": [
-        "LangGraph",
-        "Voice",
-        "RAG"
-      ],
-      "url": "https://github.com/mirzaasadijaz/JARVIS",
-      "areas": [
-        "agents",
-        "ai",
-        "chatbot"
-      ]
-    },
-    {
-      "title": "Aura Accessories shopping assistant",
+      "id": "aura-assistant",
+      "title": "Aura Assistant",
+      "subtitle": "AI Shopping & Support Assistant",
       "repo": "Aura-Accessories-Agentic-RAG-Chatbot",
-      "summary": "An agentic RAG chatbot for a luxury fashion brand, built as a LangGraph ReAct agent running on Groq.",
-      "tags": [
-        "LangGraph",
-        "Groq",
-        "RAG"
-      ],
       "url": "https://github.com/mirzaasadijaz/Aura-Accessories-Agentic-RAG-Chatbot",
-      "areas": [
-        "chatbot",
-        "agents",
-        "ai"
-      ]
+      "problem": "Online stores repeatedly answer questions about products, shipping, sizing, and policies.",
+      "solution": "An AI shopping assistant that retrieves relevant product and store information to answer customer questions.",
+      "features": [
+        "LangGraph ReAct agent on Groq that decides when to search store documents and when to answer directly",
+        "Store knowledge base in ChromaDB, loaded from uploaded PDF, DOCX, CSV, TXT or Markdown files",
+        "Separate conversation memory for each visitor, persisted in SQLite",
+        "FastAPI backend with a chat page and a document upload page",
+        "Packaged as a Docker image"
+      ],
+      "tech": ["Python", "FastAPI", "LangGraph", "Groq", "ChromaDB", "Docker"],
+      "service": "support-assistant"
     },
     {
-      "title": "AI email dispatcher",
-      "repo": "AI-Agent-Email-Dispatcher",
-      "summary": "A Streamlit app where a Gemini-powered LangGraph workflow writes, themes, illustrates and sends personalised bulk email.",
-      "tags": [
-        "LangGraph",
-        "Gemini",
-        "Streamlit"
+      "id": "docanswer",
+      "title": "DocAnswer",
+      "subtitle": "Intelligent Document Assistant",
+      "repo": "Agentic-RAG-with-LangGraph-Hybrid-Search-Reranking",
+      "url": "https://github.com/mirzaasadijaz/Agentic-RAG-with-LangGraph-Hybrid-Search-Reranking",
+      "problem": "Teams struggle to find information buried inside long documents and knowledge bases.",
+      "solution": "A document-based AI system using hybrid retrieval, reranking, answer grading, and query rewriting.",
+      "pipeline": ["Route", "Hybrid search", "Rerank", "Grade", "Rewrite or web fallback", "Generate", "Self-check"],
+      "features": [
+        "Hybrid retrieval: ChromaDB dense vectors plus BM25 keyword search, merged with weighted reciprocal rank fusion",
+        "Local cross-encoder reranking with FlashRank",
+        "An LLM grades every retrieved passage, rewrites weak queries and falls back to web search",
+        "Generated answers are checked for hallucination and usefulness, with every retry loop capped",
+        "Streamlit chat UI with per-answer sources and document upload",
+        "Docker image that runs as a non-root user, with a GitHub Actions build check"
       ],
-      "url": "https://github.com/mirzaasadijaz/AI-Agent-Email-Dispatcher",
-      "areas": [
-        "agents",
-        "ai",
-        "python"
-      ]
+      "tech": ["Python", "LangGraph", "LangChain", "RAG", "Hybrid Search", "Docker"],
+      "service": "knowledge-assistant"
     },
     {
-      "title": "Autonomous LinkedIn publisher",
-      "repo": "Autonomous-LinkedIn-AI-Publisher",
-      "summary": "A multi-agent pipeline that finds a trending data science topic, researches it, writes a post, fact-checks it and publishes it to LinkedIn.",
-      "tags": [
-        "LangGraph",
-        "Multi-agent"
+      "id": "prize-bond-manager",
+      "title": "Prize Bond Manager",
+      "subtitle": "Desktop Data Management & Automation",
+      "repo": "prize_bond_manager",
+      "url": "https://github.com/mirzaasadijaz/prize_bond_manager",
+      "problem": "Managing and matching large collections of records manually is time-consuming and error-prone.",
+      "solution": "A desktop application that imports structured files, retrieves official results, performs automated matching, and includes a human approval workflow.",
+      "features": [
+        "Imports records from CSV, XLSX, DOCX, TSV and TXT files",
+        "Fetches official draw results automatically, with fallbacks across several sources",
+        "A matching agent queues every match for human approval before anything is recorded",
+        "Database backup and restore with checks, plus automatic upgrades of older data files",
+        "Optional local FastAPI service for checking numbers in bulk"
       ],
-      "url": "https://github.com/mirzaasadijaz/Autonomous-LinkedIn-AI-Publisher",
-      "areas": [
-        "agents",
-        "ai"
-      ]
-    },
-    {
-      "title": "University timetable management system",
-      "repo": "university-timetable-management-system",
-      "summary": "A Flask and MySQL web app for scheduling university classes, with Admin, Teacher and Student roles, a 7-table schema and automatic clash detection.",
-      "tags": [
-        "Flask",
-        "MySQL"
-      ],
-      "url": "https://github.com/mirzaasadijaz/university-timetable-management-system",
-      "areas": [
-        "python"
-      ]
-    },
-    {
-      "title": "Deep learning projects",
-      "repo": "deep-learning-projects",
-      "summary": "Six TensorFlow/Keras projects in one repo: MNIST with an ANN and a CNN, CIFAR-10, Cats vs Dogs with transfer learning, a tuned California Housing ANN and an LSTM next-word predictor trained on Kafka's The Metamorphosis.",
-      "tags": [
-        "TensorFlow",
-        "Keras",
-        "CNN",
-        "LSTM"
-      ],
-      "url": "https://github.com/mirzaasadijaz/deep-learning-projects",
-      "areas": [
-        "dl",
-        "ml"
-      ]
-    },
-    {
-      "title": "Classical machine learning projects",
-      "repo": "machine-learning-projects",
-      "summary": "Four scikit-learn projects in one repo: a heart disease classifier, insurance cost regression with random forests, an end-to-end housing price pipeline and a movie recommender.",
-      "tags": [
-        "scikit-learn",
-        "Pandas",
-        "Recommender"
-      ],
-      "url": "https://github.com/mirzaasadijaz/machine-learning-projects",
-      "areas": [
-        "ml",
-        "ds"
-      ]
+      "proof": ["About 18,000 lines of Python across 102 files", "433 automated tests passing", "CSV, XLSX and DOCX import"],
+      "proof_note": "Test count from a run on 8 December 2026.",
+      "tech": ["Python", "PyQt6", "SQLite", "FastAPI"],
+      "service": "workflow-automation"
     }
+  ],
+  "more_projects": [
+    {
+      "title": "University Timetable Management System",
+      "summary": "A Flask and MySQL web app for scheduling university classes, with Admin, Teacher and Student roles, a 7-table schema and automatic clash detection.",
+      "tech": ["Flask", "MySQL"],
+      "url": "https://github.com/mirzaasadijaz/university-timetable-management-system"
+    },
+    {
+      "title": "Autonomous LinkedIn AI Publisher",
+      "summary": "A multi-agent pipeline that finds a trending data science topic, researches it, writes a post, fact-checks it and publishes it to LinkedIn.",
+      "tech": ["LangGraph", "Multi-agent"],
+      "url": "https://github.com/mirzaasadijaz/Autonomous-LinkedIn-AI-Publisher"
+    },
+    {
+      "title": "JARVIS",
+      "summary": "An Urdu and English voice assistant behind a wake word and PIN, driven by a LangGraph agent with 35 tools and RAG over local files.",
+      "tech": ["LangGraph", "Voice", "RAG"],
+      "url": "https://github.com/mirzaasadijaz/JARVIS"
+    }
+  ],
+  "process": [
+    {"step": "01", "title": "Discovery", "text": "A free 20-minute call to understand the business problem, requirements, and goals."},
+    {"step": "02", "title": "Scope & Proposal", "text": "A clear proposal covering deliverables, project scope, pricing, and timeline."},
+    {"step": "03", "title": "Development & Demo", "text": "Build a working prototype, share progress, and collect feedback before final delivery. For suitable scopes, I aim to show a first working prototype within about five working days."},
+    {"step": "04", "title": "Launch & Support", "text": "Deploy the solution, provide documentation, and offer optional ongoing maintenance."}
   ],
   "experience": [
-    {
-      "role": "Data Scientist",
-      "org": "Optimum Tech",
-      "dates": "Jul 2026 to now",
-      "place": "Punjab, Pakistan"
-    },
-    {
-      "role": "Freelance AI & Backend Developer",
-      "org": "Self-Employed",
-      "dates": "Feb 2026 to now",
-      "place": "Remote"
-    },
-    {
-      "role": "Laravel Developer",
-      "org": "IMPEKT Limited",
-      "dates": "Jul 2025 to Feb 2026",
-      "place": "Pakistan"
-    },
-    {
-      "role": "Laravel Developer",
-      "org": "Optimum Tech",
-      "dates": "Jan 2024 to Dec 2025",
-      "place": "Punjab, Pakistan"
-    }
+    {"role": "Data Scientist", "org": "Optimum Tech", "dates": "Jul 2026 – Present", "place": "Punjab, Pakistan"},
+    {"role": "Freelance AI & Backend Developer", "org": "Self-employed", "dates": "Feb 2026 – Present", "place": "Remote"},
+    {"role": "Laravel Developer", "org": "IMPEKT Limited", "dates": "Jul 2025 – Feb 2026", "place": "Pakistan"},
+    {"role": "Laravel Developer", "org": "Optimum Tech", "dates": "Jan 2024 – Dec 2025", "place": "Punjab, Pakistan"}
   ],
   "education": [
-    {
-      "role": "BS Computer Science",
-      "org": "University of Agriculture, Faisalabad",
-      "dates": "Sep 2024 to Aug 2028",
-      "place": "Faisalabad"
-    }
+    {"role": "BS Computer Science", "org": "University of Agriculture, Faisalabad", "dates": "Sep 2024 – Aug 2028 (expected)", "place": "Faisalabad"}
   ],
-  "skills": [
-    {
-      "group": "Data and machine learning",
-      "items": "Python, Pandas, NumPy, SciPy, scikit-learn, TensorFlow, Keras, PyTorch, MLflow, Matplotlib, Plotly"
-    },
-    {
-      "group": "LLM systems",
-      "items": "LangGraph, LangChain, agentic RAG, hybrid search, reranking, ChromaDB, Streamlit, FastAPI, Gemini, Groq"
-    },
-    {
-      "group": "Software",
-      "items": "Flask, Laravel, C++, C#, .NET, SQL, MySQL, Selenium, Docker, Git"
-    }
+  "capabilities": [
+    {"group": "AI & LLM Engineering", "items": ["Retrieval-Augmented Generation", "AI Agents", "LangGraph", "LangChain", "Hybrid Search", "Reranking", "ChromaDB", "Gemini API", "Groq API"]},
+    {"group": "Backend Development", "items": ["Python", "FastAPI", "Flask", "PHP", "Laravel", "REST APIs"]},
+    {"group": "Automation & Data", "items": ["Pandas", "Selenium", "SQL", "MySQL", "SQLite", "File Processing", "API Integration"]},
+    {"group": "Engineering & Deployment", "items": ["Git", "GitHub", "Docker", "Automated Testing", "CI/CD"]}
   ],
-  "areas": [
-    {
-      "id": "chatbot",
-      "title": "Chatbots",
-      "summary": "Assistants that answer from real product and document data, and decide for themselves when to look something up instead of guessing.",
-      "tools": [
-        "LangGraph",
-        "RAG",
-        "Streamlit"
-      ],
-      "projects": [
-        "Aura-Accessories-Agentic-RAG-Chatbot",
-        "Agentic-RAG-with-LangGraph-Hybrid-Search-Reranking",
-        "JARVIS"
-      ]
-    },
-    {
-      "id": "agents",
-      "title": "AI agents",
-      "summary": "Multi-step agents that plan, call tools, check their own output and finish the job, from research and writing to fact-checking and publishing.",
-      "tools": [
-        "LangGraph",
-        "Gemini",
-        "Groq",
-        "Multi-agent workflows"
-      ],
-      "projects": [
-        "Autonomous-LinkedIn-AI-Publisher",
-        "AI-Agent-Email-Dispatcher",
-        "Agentic-RAG-with-LangGraph-Hybrid-Search-Reranking",
-        "JARVIS"
-      ]
-    },
-    {
-      "id": "dl",
-      "title": "Deep learning",
-      "summary": "Neural networks built and trained end to end, from CNNs and transfer learning to sequence models for text generation.",
-      "tools": [
-        "TensorFlow",
-        "Keras",
-        "PyTorch",
-        "LSTM"
-      ],
-      "projects": [
-        "deep-learning-projects"
-      ]
-    },
-    {
-      "id": "ml",
-      "title": "Machine learning",
-      "summary": "Predictive models from feature work to evaluation, including customer churn prediction and recommendation systems.",
-      "tools": [
-        "scikit-learn",
-        "SciPy",
-        "MLflow",
-        "NumPy"
-      ],
-      "projects": [
-        "Telecom-Customer-Retention-Intelligence-System",
-        "machine-learning-projects"
-      ]
-    },
-    {
-      "id": "ds",
-      "title": "Data science",
-      "summary": "The whole lifecycle: cleaning and exploring data, modelling it, and turning the result into insight people can act on. This is my current role at Optimum Tech.",
-      "tools": [
-        "Pandas",
-        "NumPy",
-        "Matplotlib",
-        "Plotly",
-        "SQL"
-      ],
-      "projects": [
-        "Telecom-Customer-Retention-Intelligence-System",
-        "machine-learning-projects"
-      ],
-      "note": "Since Jul 2026"
-    },
-    {
-      "id": "ai",
-      "title": "Artificial intelligence",
-      "summary": "LLM applications with better retrieval: hybrid dense and BM25 search, cross-encoder reranking, and agents that grade what they found and correct themselves.",
-      "tools": [
-        "LangGraph",
-        "Hybrid search",
-        "Reranking",
-        "Gemini"
-      ],
-      "projects": [
-        "Agentic-RAG-with-LangGraph-Hybrid-Search-Reranking",
-        "JARVIS"
-      ]
-    },
-    {
-      "id": "python",
-      "title": "Python",
-      "summary": "My main language for data work, automation and small web apps, from Selenium scrapers to Flask and Streamlit interfaces.",
-      "tools": [
-        "Python",
-        "Selenium",
-        "Flask",
-        "Streamlit"
-      ],
-      "projects": [
-        "university-timetable-management-system",
-        "AI-Agent-Email-Dispatcher",
-        "Telecom-Customer-Retention-Intelligence-System"
-      ]
-    },
-    {
-      "id": "laravel",
-      "title": "Laravel",
-      "summary": "Professional web development on Laravel at Optimum Tech and IMPEKT Limited, before moving into data science.",
-      "tools": [
-        "Laravel",
-        "MySQL",
-        "SQL"
-      ],
-      "projects": [],
-      "note": "Jan 2024 to Feb 2026"
-    }
-  ]
+  "trust": [
+    {"title": "2+ years of professional Laravel work", "text": "Backend and frontend features for production Laravel and MySQL applications at Optimum Tech and IMPEKT Limited."},
+    {"title": "Source code you can inspect", "text": "Every project on this page links to its public repository, so you can judge the code, not just the screenshots."},
+    {"title": "Tested engineering", "text": "Prize Bond Manager ships with 433 passing automated tests. DocAnswer has a CI check that builds its Docker image on every change."},
+    {"title": "A working AI assistant, right here", "text": "The assistant in the corner of this page answers from this site's own content. Ask it about my services or projects."}
+  ],
+  "contact": {
+    "heading": "Let's discuss your project.",
+    "description": "Tell me what you want to build or automate, and I'll help you determine the right approach.",
+    "call_line": "Prefer to talk directly? Book a free 20-minute discovery call."
+  }
 }

@@ -1,43 +1,26 @@
 (() => {
-  // --- NEW: Dark/Light Mode Toggle ---
-  const themeToggle = document.getElementById('theme-toggle');
-  const htmlElement = document.documentElement;
-
-  if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-      // Check current theme
-      const currentTheme = htmlElement.getAttribute('data-theme');
-      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      
-      // Apply new theme
-      htmlElement.setAttribute('data-theme', newTheme);
-      
-      // Save user preference to localStorage so it remembers their choice
-      localStorage.setItem('theme', newTheme);
-    });
+  // Mobile menu
+  const bar = document.querySelector('.bar'), menu = bar && bar.querySelector('.menu');
+  const setMenu = on => { bar.classList.toggle('open', on); menu.setAttribute('aria-expanded', on); menu.setAttribute('aria-label', on ? 'Close menu' : 'Open menu'); };
+  if (menu) {
+    menu.addEventListener('click', () => setMenu(!bar.classList.contains('open')));
+    bar.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    addEventListener('keydown', e => { if (e.key === 'Escape' && bar.classList.contains('open')) { setMenu(false); menu.focus(); } });
+    matchMedia('(min-width: 901px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
   }
 
-  // --- EXISTING: Project filter ---
-  const chips = document.querySelectorAll('.chips button');
-  chips.forEach(b => b.addEventListener('click', () => {
-    chips.forEach(o => o.setAttribute('aria-pressed', o === b));
-    document.querySelectorAll('#pinned .item').forEach(i => {
-      i.hidden = b.dataset.filter !== 'all' && !i.dataset.areas.split(' ').includes(b.dataset.filter);
-    });
-  }));
-
-  // --- EXISTING: Current section in the nav ---
-  const links = [...document.querySelectorAll('.bar nav a')];
+  // Current section in the nav
+  const links = [...document.querySelectorAll('.bar nav ul a')];
   const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) links.forEach(a => a.toggleAttribute('aria-current', a.hash === '#' + e.target.id));
+    if (e.isIntersecting) links.forEach(a => a.setAttribute('aria-current', a.hash === '#' + e.target.id ? 'true' : 'false'));
   }), { rootMargin: '-45% 0px -50% 0px' });
-  links.forEach(a => { const s = document.querySelector(a.hash); if (s) io.observe(s); });
+  links.forEach(a => { const s = a.hash && document.querySelector(a.hash); if (s) io.observe(s); });
 
-  // --- EXISTING: Hero canvas animation ---
+  // Hero canvas: a quiet particle field
   const cv = document.getElementById('field');
   if (!cv) return;
   const ctx = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const seeds = [[.14, .30], [.40, .18], [.30, .62], [.52, .46], [.66, .16]];
+  const seeds = [[.58, .14], [.72, .80], [.90, .22], [.52, .88], [.96, .62]]; // kept clear of the headline
   let W, H, pts = [], mouse = null, live = true;
   const rnd = (a, b) => a + Math.random() * (b - a);
 
@@ -45,7 +28,7 @@
     const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1;
     W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
     pts = [];
-    seeds.forEach((s, k) => { for (let i = 0; i < 26; i++) {
+    seeds.forEach((s, k) => { for (let i = 0; i < 18; i++) {
       const a = rnd(0, 6.283), rad = Math.abs(rnd(-1, 1) * rnd(20, 90));
       pts.push({ k, cx: s[0] * W, cy: s[1] * H, a, rad, sp: rnd(.0004, .0012), x: 0, y: 0 });
     } });
@@ -60,7 +43,7 @@
         if (d < 170) { hot = 1 - d / 170; x += dx * hot * .35; y += dy * hot * .35; }
       }
       p.x = x; p.y = y;
-      ctx.fillStyle = hot ? `rgba(143,155,255,${.45 + hot * .55})` : 'rgba(255,255,255,.28)';
+      ctx.fillStyle = hot ? `rgba(143,155,255,${.45 + hot * .55})` : 'rgba(255,255,255,.22)';
       ctx.beginPath(); ctx.arc(x, y, hot ? 2.6 : 1.9, 0, 6.283); ctx.fill();
       if (hot > .25) { ctx.strokeStyle = `rgba(143,155,255,${hot * .5})`; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
     }

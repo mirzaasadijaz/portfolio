@@ -1,4 +1,15 @@
 {% extends "base.html" %}
+{% block meta %}
+<title>Page not found · {{ c.profile.name }}</title>
+<meta name="robots" content="noindex">
+{% endblock %}
 {% block content %}
-<section class="sec dark lost"><h2>Page not found</h2><div><p class="prose">That address doesn't lead anywhere.</p><a class="mail" href="{{ url_for('home') }}">Back to the homepage</a></div></section>
+<section class="sec lost" aria-labelledby="lost-title">
+  <div class="wrap">
+    <p class="eyebrow">404</p>
+    <h1 id="lost-title">Page not found</h1>
+    <p class="prose">That address doesn't lead anywhere.</p>
+    <div class="cta-row"><a class="btn btn-primary" href="{{ url_for('home') }}">Back to the homepage</a><a class="btn btn-ghost" href="{{ url_for('home') }}#services">See my services</a></div>
+  </div>
+</section>
 {% endblock %}
