@@ -103,11 +103,6 @@ h1, h2, h3, h4 { font-family: var(--sans); margin: 0; letter-spacing: -.02em; }
 /* Services */
 .service { display: flex; flex-direction: column; gap: 1rem; padding: 1.9rem; }
 .service:hover, .service:target { border-color: var(--rule-hi); }
-.service-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
-.service h3 { font-size: 1.4rem; margin: 0; max-width: 18ch; }
-.price { margin: 0; font: 700 1.5rem/1.1 var(--sans); color: var(--ink) !important; text-align: right; }
-.price span { display: block; font: 500 .78rem var(--sans); color: var(--mute); letter-spacing: .02em; }
-.price span:last-child { display: inline; }
 .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; font: 400 .98rem/1.45 var(--sans); color: #c9cfd4; }
 .ticks li { display: flex; gap: .6rem; align-items: flex-start; }
 .tick { color: var(--hi); margin-top: .18em; }
@@ -254,7 +249,6 @@ h1, h2, h3, h4 { font-family: var(--sans); margin: 0; letter-spacing: -.02em; }
   .g4, .g3 { grid-template-columns: 1fr; }
   .cta-row .btn { width: 100%; }
   .brand span { display: none; }
-  .price { text-align: left; }
   .chat-open { padding: 0; width: 52px; height: 52px; justify-content: center; }
   .chat-open span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .chat { inset: 0; width: auto; height: auto; border-radius: 0; }
@@ -265,3 +259,8 @@ h1, h2, h3, h4 { font-family: var(--sans); margin: 0; letter-spacing: -.02em; }
 }
 .card .meta { margin-top: .9rem; color: var(--mute); }
 .timeline li > div { display: grid; gap: .1rem; }
+.money { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: .6rem; }
+.money-in { position: relative; display: block; }
+.money-in .sym { position: absolute; left: .85rem; top: 50%; transform: translateY(-50%); color: var(--mute); font: 500 1rem var(--sans); pointer-events: none; }
+.money-in input { padding-left: 3.4rem; }
+.service h3 { font-size: 1.4rem; margin: 0; max-width: none; }

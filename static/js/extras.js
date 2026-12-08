@@ -28,9 +28,12 @@
     email: v => /^[^@\s]{1,64}@[^@\s]+\.[^@\s]{2,}$/.test(v.trim()) ? '' : 'Please enter a valid email address.',
     company: v => !v.trim() || /^(https?:\/\/)?[\w.-]+\.[a-z]{2,}(\/\S*)?$/i.test(v.trim()) ? '' : 'Please enter a website address such as example.com, or leave it empty.',
     project_type: v => v ? '' : 'Please choose a project type.',
-    budget: v => v ? '' : 'Please choose a budget range.',
+    budget: v => !v.trim() || (Number(v) > 0 && Number(v) <= 1e8) ? '' : 'Please enter the budget as a number, or leave it empty.',
     details: v => v.trim().length >= 20 ? '' : 'Please describe your project in at least 20 characters.'
   };
+  // Currency picker: USD by default, and the symbol in the budget box follows the choice.
+  const cur = f.elements.currency, sym = document.getElementById('budget-sym');
+  if (cur && sym) cur.addEventListener('change', () => { sym.textContent = cur.selectedOptions[0].dataset.symbol || cur.value; });
   Object.keys(rules).forEach(k => f.elements[k].addEventListener('blur', () => { if (f.elements[k].value) fieldErr(k, rules[k](f.elements[k].value)); }));
 
   let busy = false;
@@ -56,7 +59,7 @@
           body: JSON.stringify({ service_id: d.service, template_id: d.template, user_id: d.key, template_params: res.params }) });
         if (!m.ok) throw new Error('Sorry, that did not send. Please try again or email me directly.');
       }
-      f.reset(); Object.keys(rules).forEach(k => fieldErr(k, ''));
+      f.reset(); if (cur && sym) sym.textContent = cur.selectedOptions[0].dataset.symbol; Object.keys(rules).forEach(k => fieldErr(k, ''));
       say('Thank you. Your inquiry was sent and I will reply by email soon.', 'ok');
     } catch (err) {
       say(err.message && !/fetch|network/i.test(err.message) ? err.message : 'Sorry, that did not send. Please try again or email me directly.', 'err');
@@ -100,8 +103,8 @@
     log.append(m); log.scrollTop = log.scrollHeight; return m;
   }
   function hello() {
-    add('bot', "Hi, I'm Asad's AI assistant. Tell me what you'd like to build or automate, and I'll point you to the right service, its starting price and a related project. I understand English and Urdu.");
-    ['Can Asad build a chatbot for my online store?', 'What services and prices do you offer?', 'Show me a document assistant project', 'How do I book a call?'].forEach(t => {
+    add('bot', "Hi, I'm Asad's AI assistant. Tell me what you'd like to build or automate, and I'll point you to the right service and a related project. I understand English and Urdu.");
+    ['Can Asad build a chatbot for my online store?', 'What services do you offer?', 'Show me a document assistant project', 'How do I book a call?'].forEach(t => {
       const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = () => send(t); tips.append(b);
     });
   }

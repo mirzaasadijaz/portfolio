@@ -28,11 +28,19 @@ def test_home_renders_required_sections(client):
     assert "More on GitHub" not in html and "Container images" not in html
 
 
-def test_every_service_price_is_on_the_page(client):
+def test_services_are_shown_without_prices(client):
     html = client.get("/").get_data(as_text=True)
     for s in site.content()["services"]:
         assert s["title"].replace("&", "&amp;") in html
-        assert f'${s["price_from"]:,}' in html
+        assert "price_from" not in s
+    services = html.split('id="services"')[1].split('id="work"')[0]
+    assert "$" not in services and "Starting from" not in services
+
+
+def test_experience_matches_asads_dates(client):
+    html = client.get("/").get_data(as_text=True)
+    assert "IMPEKT" not in html
+    assert "Jan 2025 – Dec 2025" in html and "1 year of professional Laravel" in html
 
 
 def test_json_ld_is_valid_and_has_no_invented_fields(client):
@@ -71,7 +79,7 @@ def test_static_assets_exist(client):
 
 
 GOOD = {"name": "Jane Doe", "email": "jane@example.com", "company": "example.com", "project_type": "support-assistant",
-        "budget": "$500–$1,500", "details": "We need a chatbot that answers shipping questions.", "elapsed": 12}
+        "budget": "1500", "currency": "USD", "details": "We need a chatbot that answers shipping questions.", "elapsed": 12}
 
 
 def test_inquiry_valid_returns_params_for_browser_send(client):
@@ -80,6 +88,19 @@ def test_inquiry_valid_returns_params_for_browser_send(client):
     assert r.status_code == 200 and body["ok"] and body["sent"] is False
     assert "AI Support & Shopping Assistant" in body["params"]["message"]
     assert body["params"]["reply_to"] == "jane@example.com"
+    assert body["params"]["budget"] == "1,500 USD"
+
+
+def test_inquiry_budget_is_optional_and_currency_changeable(client):
+    body = client.post("/api/inquiry", json={**GOOD, "budget": "", "currency": "PKR"}).get_json()
+    assert body["ok"] and body["params"]["budget"] == "Not given"
+    body = client.post("/api/inquiry", json={**GOOD, "budget": "250000", "currency": "pkr"}).get_json()
+    assert body["params"]["budget"] == "250,000 PKR"
+
+
+def test_inquiry_rejects_bad_budget_and_currency(client):
+    errs = client.post("/api/inquiry", json={**GOOD, "budget": "lots", "currency": "XYZ"}).get_json()["errors"]
+    assert "budget" in errs
 
 
 def test_inquiry_validation_errors(client):
@@ -103,10 +124,11 @@ def test_knowledge_base_matches_site_content():
     docs = rag.build_docs(c)
     text = " ".join(d["title"] + " " + d["text"] for d in docs)
     for s in c["services"]:
-        assert s["title"] in text and f'${s["price_from"]:,}' in text
+        assert s["title"] in text
     for x in c["case_studies"]:
         assert x["title"] in text
-    assert "2+ years" in text and "2.5" not in text
+    assert "1 year of professional Laravel" in text and "IMPEKT" not in text
+    assert "$" not in text and "starting from" not in text.lower()
 
 
 def test_chat_recommends_service_with_stubbed_llm(client, monkeypatch):
@@ -115,7 +137,7 @@ def test_chat_recommends_service_with_stubbed_llm(client, monkeypatch):
             return "PORTFOLIO"
         if "Reply YES or NO" in system:
             return "YES"
-        return "Yes. Asad builds AI shopping assistants. Pricing starts from $600. [[CONTACT]]"
+        return "Yes. Asad builds AI shopping assistants. Pricing depends on scope. [[CONTACT]]"
     monkeypatch.setattr(llm, "ask", fake_ask)
     r = client.post("/api/chat", json={"message": "Can Asad build a chatbot for my online store?"})
     body = r.get_json()

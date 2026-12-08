@@ -85,7 +85,7 @@
     <div class="grid g2">
       {% for s in c.services %}
       <article class="card service" id="service-{{ s.id }}">
-        <div class="service-top"><h3>{{ s.title }}</h3><p class="price"><span>Starting from</span> ${{ '{:,}'.format(s.price_from) }} <span>USD</span></p></div>
+        <h3>{{ s.title }}</h3>
         <p>{{ s.description }}</p>
         <ul class="ticks">{% for d in s.deliverables %}<li>{{ check() }}{{ d }}</li>{% endfor %}</ul>
         <a class="btn btn-line js-service" href="#contact" data-service="{{ s.id }}">{{ s.cta }}{{ arrow() }}</a>
@@ -200,10 +200,13 @@
       <div class="field"><label for="f-name">Full name <span aria-hidden="true">*</span></label><input id="f-name" name="name" autocomplete="name" maxlength="80" required aria-describedby="e-name"><p class="err" id="e-name"></p></div>
       <div class="field"><label for="f-email">Email address <span aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="e-email"><p class="err" id="e-email"></p></div>
       <div class="field wide"><label for="f-company">Company website <span class="opt">(optional)</span></label><input id="f-company" name="company" type="text" inputmode="url" autocomplete="url" maxlength="200" placeholder="example.com" aria-describedby="e-company"><p class="err" id="e-company"></p></div>
-      <div class="field"><label for="f-type">Project type <span aria-hidden="true">*</span></label>
+      <div class="field wide"><label for="f-type">Project type <span aria-hidden="true">*</span></label>
         <select id="f-type" name="project_type" required aria-describedby="e-project_type"><option value="">Choose one</option>{% for t in c.project_types %}<option value="{{ t.id }}">{{ t.label }}</option>{% endfor %}</select><p class="err" id="e-project_type"></p></div>
-      <div class="field"><label for="f-budget">Estimated budget <span aria-hidden="true">*</span></label>
-        <select id="f-budget" name="budget" required aria-describedby="e-budget"><option value="">Choose one</option>{% for b in c.budgets %}<option>{{ b }}</option>{% endfor %}</select><p class="err" id="e-budget"></p></div>
+      <div class="field wide"><label for="f-budget">Estimated budget <span class="opt">(optional)</span></label>
+        <div class="money"><label class="sr" for="f-currency">Currency</label>
+          <select id="f-currency" name="currency" aria-describedby="e-budget">{% for cur in c.currencies %}<option value="{{ cur.code }}" data-symbol="{{ cur.symbol }}"{% if loop.first %} selected{% endif %}>{{ cur.code }}</option>{% endfor %}</select>
+          <span class="money-in"><span class="sym" id="budget-sym" aria-hidden="true">{{ c.currencies[0].symbol }}</span><input id="f-budget" name="budget" type="number" inputmode="decimal" min="1" max="100000000" step="any" placeholder="e.g. 1000" aria-describedby="e-budget"></span>
+        </div><p class="err" id="e-budget"></p></div>
       <div class="field wide"><label for="f-details">Project details <span aria-hidden="true">*</span></label><textarea id="f-details" name="details" rows="6" maxlength="3000" required aria-describedby="e-details" placeholder="What do you want to build or automate? What systems do you use today?"></textarea><p class="err" id="e-details"></p></div>
       <div class="hp" aria-hidden="true"><label for="f-website">Leave this empty</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
       <button type="submit" class="btn btn-primary">Send Project Inquiry</button>
