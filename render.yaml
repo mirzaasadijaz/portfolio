@@ -9,19 +9,31 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.3
-      - key: GITHUB_TOKEN
+      - key: SITE_URL
+        value: https://asadijaz.xyz
+      - key: BOOKING_URL
         sync: false
       - key: GROQ_API_KEY
         sync: false
+      - key: GROQ_MODEL
+        sync: false
       - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
         sync: false
       - key: OPENAI_API_KEY
         sync: false
+      - key: OPENAI_MODEL
+        sync: false
       - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ANTHROPIC_MODEL
         sync: false
       - key: EMAILJS_SERVICE_ID
         sync: false
       - key: EMAILJS_TEMPLATE_ID
         sync: false
       - key: EMAILJS_PUBLIC_KEY
+        sync: false
+      - key: EMAILJS_PRIVATE_KEY
         sync: false
