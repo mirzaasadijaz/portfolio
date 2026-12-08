@@ -11,11 +11,10 @@
     "country": "Pakistan",
     "email": "mirzaasadijaz@gmail.com",
     "languages": ["English", "Urdu"],
-    "laravel_experience": "2+ years",
-    "summary": "Asad Ijaz builds AI chatbots that answer from a business's own products and documents, and Python automations that remove repetitive data work. He is a Data Scientist at Optimum Tech with 2+ years of professional Laravel development experience.",
+    "summary": "Asad Ijaz builds AI chatbots that answer from a business's own products and documents, and Python automations that remove repetitive data work. He is a Data Scientist at Optimum Tech with 1 year of professional Laravel development experience.",
     "about": [
       "I'm Asad Ijaz, an AI Chatbot and Automation Developer based in Pakistan.",
-      "With 2+ years of professional Laravel development experience and hands-on experience in data science and AI, I build practical software that solves real business problems.",
+      "With 1 year of professional Laravel development experience and hands-on experience in data science and AI, I build practical software that solves real business problems.",
       "My work focuses on AI assistants powered by business data, intelligent document retrieval, Python workflow automation, and integrating AI into existing applications.",
       "Most data projects die in a notebook. Mine ship as apps.",
       "I communicate in English and Urdu and work with businesses worldwide."
@@ -56,13 +55,12 @@
   "services_intro": {
     "heading": "AI & Automation Services",
     "description": "Practical solutions built around your business, your data, and your existing systems.",
-    "pricing_note": "Prices are starting points, not fixed quotes. The final price depends on scope, and third-party costs such as LLM API usage and hosting are billed separately where they apply."
+    "pricing_note": "Every project is priced after a free discovery call, based on its scope. Third-party costs such as LLM API usage and hosting are billed separately where they apply."
   },
   "services": [
     {
       "id": "support-assistant",
       "title": "AI Support & Shopping Assistant",
-      "price_from": 600,
       "description": "AI-powered customer support and shopping assistants that answer questions using your own product catalog, FAQs, and business policies.",
       "deliverables": ["Custom website chatbot", "Product and policy retrieval", "Source-grounded answers", "Human hand-off", "Website integration", "Deployment and documentation"],
       "good_for": "online stores and service businesses that answer the same customer questions every day",
@@ -72,7 +70,6 @@
     {
       "id": "knowledge-assistant",
       "title": "Internal Knowledge Assistant",
-      "price_from": 900,
       "description": "Help your team find reliable answers from company documents, SOPs, policies, and knowledge bases.",
       "deliverables": ["PDF and document processing", "Retrieval-Augmented Generation", "Source citations", "Hybrid search and reranking", "Secure access when required", "Custom knowledge base"],
       "good_for": "teams that lose time searching PDFs, SOPs, policies and internal documents",
@@ -82,7 +79,6 @@
     {
       "id": "workflow-automation",
       "title": "Business Workflow Automation",
-      "price_from": 250,
       "description": "Automate repetitive business tasks, data collection, reporting, and file processing with reliable Python solutions.",
       "deliverables": ["Data collection", "File processing", "Excel and CSV automation", "Scheduled reporting", "API integrations", "Automated data cleaning"],
       "good_for": "businesses that collect, copy, clean or report on data by hand",
@@ -92,7 +88,6 @@
     {
       "id": "ai-integration",
       "title": "AI Feature Integration",
-      "price_from": 300,
       "description": "Add practical AI capabilities to your existing Laravel, WordPress, Flask, or FastAPI application.",
       "deliverables": ["LLM API integration", "AI-powered backend features", "Document extraction", "Classification and summarization", "REST API development", "Existing system integration"],
       "good_for": "companies with an existing web application that want AI features without a rewrite",
@@ -107,7 +102,17 @@
     {"id": "ai-integration", "label": "AI Feature Integration"},
     {"id": "other", "label": "Other / Not Sure"}
   ],
-  "budgets": ["Under $500", "$500–$1,500", "$1,500–$5,000", "$5,000+", "Not Sure Yet"],
+  "currencies": [
+    {"code": "USD", "symbol": "$"},
+    {"code": "EUR", "symbol": "€"},
+    {"code": "GBP", "symbol": "£"},
+    {"code": "AED", "symbol": "AED"},
+    {"code": "SAR", "symbol": "SAR"},
+    {"code": "CAD", "symbol": "CA$"},
+    {"code": "AUD", "symbol": "A$"},
+    {"code": "INR", "symbol": "₹"},
+    {"code": "PKR", "symbol": "Rs"}
+  ],
   "case_studies": [
     {
       "id": "aura-assistant",
@@ -197,8 +202,7 @@
   "experience": [
     {"role": "Data Scientist", "org": "Optimum Tech", "dates": "Jul 2026 – Present", "place": "Punjab, Pakistan"},
     {"role": "Freelance AI & Backend Developer", "org": "Self-employed", "dates": "Feb 2026 – Present", "place": "Remote"},
-    {"role": "Laravel Developer", "org": "IMPEKT Limited", "dates": "Jul 2025 – Feb 2026", "place": "Pakistan"},
-    {"role": "Laravel Developer", "org": "Optimum Tech", "dates": "Jan 2024 – Dec 2025", "place": "Punjab, Pakistan"}
+    {"role": "Laravel Developer", "org": "Optimum Tech", "dates": "Jan 2025 – Dec 2025", "place": "Punjab, Pakistan"}
   ],
   "education": [
     {"role": "BS Computer Science", "org": "University of Agriculture, Faisalabad", "dates": "Sep 2024 – Aug 2028 (expected)", "place": "Faisalabad"}
@@ -210,7 +214,7 @@
     {"group": "Engineering & Deployment", "items": ["Git", "GitHub", "Docker", "Automated Testing", "CI/CD"]}
   ],
   "trust": [
-    {"title": "2+ years of professional Laravel work", "text": "Backend and frontend features for production Laravel and MySQL applications at Optimum Tech and IMPEKT Limited."},
+    {"title": "1 year of professional Laravel work", "text": "Backend and frontend features for production Laravel and MySQL applications at Optimum Tech."},
     {"title": "Source code you can inspect", "text": "Every project on this page links to its public repository, so you can judge the code, not just the screenshots."},
     {"title": "Tested engineering", "text": "Prize Bond Manager ships with 433 passing automated tests. DocAnswer has a CI check that builds its Docker image on every change."},
     {"title": "A working AI assistant, right here", "text": "The assistant in the corner of this page answers from this site's own content. Ask it about my services or projects."}

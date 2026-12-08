@@ -71,7 +71,8 @@ def validate_inquiry(data, c):
     """Server-side checks for the project inquiry form. Returns (clean, errors)."""
     get = lambda k, n: str(data.get(k) or "").strip()[:n]
     clean = {"name": get("name", 80), "email": get("email", 120), "company": get("company", 200),
-             "project_type": get("project_type", 60), "budget": get("budget", 40), "details": get("details", 3000)}
+             "project_type": get("project_type", 60), "budget": get("budget", 20), "currency": get("currency", 3).upper(),
+             "details": get("details", 3000)}
     errors = {}
     if len(clean["name"]) < 2:
         errors["name"] = "Please enter your name."
@@ -82,8 +83,17 @@ def validate_inquiry(data, c):
     types = {t["id"]: t["label"] for t in c["project_types"]}
     if clean["project_type"] not in types:
         errors["project_type"] = "Please choose a project type."
-    if clean["budget"] not in c["budgets"]:
-        errors["budget"] = "Please choose a budget range."
+    if clean["currency"] not in {x["code"] for x in c["currencies"]}:
+        errors["budget"] = "Please choose a currency."
+    if clean["budget"]:
+        try:
+            amount = float(clean["budget"].replace(",", ""))
+            if not 0 < amount <= 100_000_000:
+                raise ValueError
+            clean["budget"] = f"{amount:,.0f}" if amount.is_integer() else f"{amount:,.2f}"
+        except ValueError:
+            errors["budget"] = "Please enter the budget as a number, or leave it empty."
+    clean["budget_text"] = f'{clean["budget"]} {clean["currency"]}' if clean["budget"] else "Not given"
     if len(clean["details"]) < 20:
         errors["details"] = "Please describe your project in at least 20 characters."
     clean["project_label"] = types.get(clean["project_type"], "")
@@ -92,10 +102,10 @@ def validate_inquiry(data, c):
 
 def email_params(v):
     """Template params for EmailJS. `message` carries everything, so the existing template keeps working."""
-    message = (f"Project type: {v['project_label']}\nBudget: {v['budget']}\nCompany website: {v['company'] or 'not given'}\n\n"
+    message = (f"Project type: {v['project_label']}\nBudget: {v['budget_text']}\nCompany website: {v['company'] or 'not given'}\n\n"
                f"{v['details']}")
     return {"from_name": v["name"], "from_email": v["email"], "reply_to": v["email"], "message": message,
-            "project_type": v["project_label"], "budget": v["budget"], "company_website": v["company"]}
+            "project_type": v["project_label"], "budget": v["budget_text"], "company_website": v["company"]}
 
 
 @app.post("/api/inquiry")
